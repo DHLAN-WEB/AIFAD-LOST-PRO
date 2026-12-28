@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  # Catatan: Netlify selalu menyajikan file yang memang ada (styles.css, app.js,
+  # banner.jpg, dst) lebih dulu; baris ini cuma fallback untuk path yang tak ada filenya.

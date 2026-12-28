@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Profil pengguna: tiap orang cuma boleh baca/isi datanya sendiri.
+    // Field plan / usedToday / usedDate / isOwner CUMA boleh diubah lewat
+    // server (netlify/functions, pakai firebase-admin yang melewati rules
+    // ini sepenuhnya) — dari browser cuma boleh ganti "name".
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.plan == 'free'
+        && request.resource.data.usedToday == 0;
+
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'theme']);
+    }
+
+    // Kode redeem: jangan pernah dibuka untuk client sama sekali.
+    // Dibuat/diubah hanya oleh kamu sendiri lewat Firebase Console, atau
+    // oleh netlify/functions/claim.js lewat firebase-admin.
+    match /redeemCodes/{code} {
+      allow read, write: if false;
+    }
+  }
+}
