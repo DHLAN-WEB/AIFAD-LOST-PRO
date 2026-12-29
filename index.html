@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOST ✨ Personal Web</title>
+<meta name="claude:search" content="Halaman personal bergaya desktop dengan panel kaca, banner LOST di tengah, jam dan kalender, tautan sosial media, dock aplikasi, pemutar musik, serta jendela Tentang, Proyek, dan Kontak.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;background:#0b1630;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+.bg{position:fixed;inset:-30px;background:url(bg.jpg) center/cover;filter:blur(9px) brightness(.9) saturate(1.1);z-index:-3}
+.bg2{position:fixed;inset:-30px;background:url(banner.jpg) center/cover;filter:blur(16px) saturate(1.3) brightness(.85);mix-blend-mode:screen;opacity:.65;z-index:-2}
+.shade{position:fixed;inset:0;background:linear-gradient(160deg,var(--sh1,rgba(60,150,255,.42)),var(--sh2,rgba(10,15,45,.62)));z-index:-1;transition:background .6s}
+.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 50px rgba(0,8,40,.35)}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none}
+.gi{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:32%;flex:none;vertical-align:-.45em;color:#fff;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 .25em .8em var(--g),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -.15em .3em rgba(0,0,0,.2)}
+.gi::after{content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.05))}
+.gi i{font-size:.85em;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.gi.v{--a:#b08cff;--b:#5b4dff;--g:rgba(110,90,255,.6)}
+.gi.o{--a:#ffc15e;--b:#ff5f6d;--g:rgba(255,110,100,.6)}
+.gi.p{--a:#ff8fd0;--b:#e0409a;--g:rgba(240,80,170,.6)}
+.gi.b{--a:#6ff0ff;--b:#2a7bff;--g:rgba(50,160,255,.6)}
+.tile .gi{font-size:30px;transition:.25s}
+.tile:hover .gi{transform:rotate(-8deg) scale(1.12)}
+html[data-theme=blue]{--sh1:rgba(60,150,255,.42);--sh2:rgba(10,15,45,.62);--ac1:#6ff0ff;--ac2:#2a7bff}
+html[data-theme=red]{--sh1:rgba(255,70,70,.45);--sh2:rgba(40,5,10,.68);--ac1:#ffb0b0;--ac2:#ff2d55}
+html[data-theme=purple]{--sh1:rgba(150,80,255,.45);--sh2:rgba(25,8,50,.68);--ac1:#c9a6ff;--ac2:#7b4dff}
+html[data-theme=green]{--sh1:rgba(40,200,120,.4);--sh2:rgba(5,35,20,.68);--ac1:#8dffc8;--ac2:#1fae6c}
+html[data-theme=yellow]{--sh1:rgba(255,200,60,.4);--sh2:rgba(40,30,5,.68);--ac1:#ffe08a;--ac2:#d99500}
+html[data-theme=black]{--sh1:rgba(70,70,80,.45);--sh2:rgba(2,2,4,.8);--ac1:#e6e6e6;--ac2:#666}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#loader{position:fixed;inset:0;z-index:50;background:#02040a;overflow:hidden;transition:opacity .8s,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .amb{position:absolute;inset:-40px;background:url(poster.jpg) center/cover;filter:blur(30px) brightness(.45)}
+#loader video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-aspect-ratio:4/3){#loader video{object-fit:contain}}
+#loader .fade{position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(2,6,18,.85));pointer-events:none}
+.hud{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,88vw)}
+.row{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;letter-spacing:4px;margin-bottom:10px;text-shadow:0 0 10px #4fbfff}
+#pct{font:30px 'Share Tech Mono',monospace;letter-spacing:0}
+.track{height:5px;border-radius:9px;background:rgba(255,255,255,.18)}
+#bar{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--ac2,#4f7bff),var(--ac1,#6ff0ff),#fff);box-shadow:0 0 14px var(--ac1,#5fd8ff);position:relative}
+#bar::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;background:#fff;transform:rotate(45deg);box-shadow:0 0 14px 3px #6ff0ff}
+.btns{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.btns button{padding:8px 20px;border-radius:99px;font-size:13px;font-weight:600}
+</style>
+<div id="loader" role="dialog" aria-label="Memuat halaman">
+<div class="amb"></div><video id="vid" src="load.mp4" poster="poster.jpg" autoplay muted playsinline preload="auto"></video><div class="fade"></div>
+<div class="hud"><div class="row"><span>MEMUAT DUNIAMU…</span><span id="pct">0%</span></div>
+<div class="track"><div id="bar"></div></div>
+<div class="btns"><button class="glass" id="snd"><i class="fa-solid fa-volume-xmark"></i> Suara</button><button class="glass" id="skip">Lewati <i class="fa-solid fa-forward"></i></button></div></div>
+</div>
+<script>
+(()=>{const g=i=>document.getElementById(i),v=g('vid'),l=g('loader');let done=false;
+const startMusic=()=>{const a=g('audio');a.volume=.6;a.play().catch(()=>{
+const go=e=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);if(!(e.target.closest&&e.target.closest('#player')))a.play().catch(()=>{})};
+addEventListener('pointerdown',go);addEventListener('keydown',go)})};
+const end=()=>{if(done)return;done=true;l.classList.add('done');startMusic();setTimeout(()=>{v.pause();l.remove()},900)};
+v.ontimeupdate=()=>{if(done||!v.duration)return;const p=Math.min(100,Math.round(v.currentTime/v.duration*100));g('pct').textContent=p+'%';g('bar').style.width=p+'%'};
+v.onended=v.onerror=end;g('skip').onclick=end;
+g('snd').onclick=()=>{v.muted=!v.muted;v.play().catch(()=>{});g('snd').querySelector('i').className='fa-solid fa-volume-'+(v.muted?'xmark':'high')};
+v.play().catch(()=>{g('snd').click()});
+})();
+</script>
+<div class="bg"></div><div class="bg2"></div><div class="shade"></div>
+<style>
+.desk{display:flex;gap:16px;width:100%;max-width:1180px;align-items:stretch}
+.side{width:68px;border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;flex:none}
+.ic{width:42px;height:42px;border-radius:50%;background:#0b0d14;display:grid;place-items:center;font-size:19px;transition:.2s}
+.ic:hover{transform:scale(1.15);background:var(--ac2,#3a8dff)}
+.ic.on{background:var(--ac2,#3a8dff)}
+.main{flex:1;min-width:0;border-radius:34px;padding:24px;display:grid;grid-template-columns:230px minmax(0,1fr) 250px;gap:22px;align-items:center}
+.time{font:52px 'Share Tech Mono',monospace;text-align:center;line-height:1}
+.date{font:14px 'Share Tech Mono',monospace;text-align:center;margin:4px 0 22px}
+.cal{background:rgba(14,16,24,.88);border-radius:22px;padding:16px;text-align:center}
+.cal h3{font-size:15px;padding-bottom:6px;border-bottom:2px solid #fff;margin:0 20px 10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;row-gap:5px}
+.days b{color:#ffd86b;font-weight:600}
+.days .now{background:var(--ac1,#4fd8ff);color:#061020;border-radius:8px;font-weight:800}
+.mid{text-align:center}
+.mid img.banner{display:block;width:100%;border-radius:24px;border:3px solid rgba(255,255,255,.7);box-shadow:0 18px 45px rgba(0,20,70,.5);animation:f 6s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-8px)}}
+.mid h1{font-size:clamp(20px,2.4vw,30px);margin-top:20px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.mid p{font-size:14px;opacity:.9}
+.hi{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.pfp{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.8);flex:none}
+.who small{opacity:.8;font-size:11px}
+.pill{flex:none;display:flex;align-items:center}
+.hi h2{font-size:20px}
+.pill{background:#fff;color:#182036;border-radius:99px;padding:6px 14px;font-weight:800;font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:16px;min-height:80px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#182036;background:#fff;transition:.2s}
+.tile:hover{transform:translateY(-4px)}
+.tile.a{grid-row:span 2}
+.tile.c{background:#ffc4da}
+.player{margin-top:12px;border-radius:18px;padding:10px;display:flex;gap:10px;align-items:center}
+.disc{width:44px;height:44px;border-radius:50%;background:url(banner.jpg) center/cover;flex:none;border:2px solid #fff}
+.playing .disc{animation:s 4s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.player div:last-child{flex:1;min-width:0}
+#song{font:12px 'Share Tech Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;justify-content:space-around;margin-top:5px}
+.dock{display:flex;gap:14px;padding:12px 22px;border-radius:28px;flex-wrap:wrap;justify-content:center}
+.app{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:#fff;transition:.2s}
+.app:hover{transform:translateY(-10px) scale(1.12)}
+@media(max-width:960px){.main{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:-1}}
+@media(max-width:620px){.dock{gap:8px;padding:10px;flex-wrap:nowrap}.app{width:40px;height:40px;font-size:21px}.desk{flex-direction:column}.side{width:100%;flex-direction:row;padding:10px;gap:10px}.main{grid-template-columns:1fr;padding:16px}}
+</style>
+<div class="desk">
+<nav class="side glass" aria-label="Sosial media">
+<button class="ic" id="menuBtn" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+<button class="ic" data-open="kontak" aria-label="Kontak"><i class="fa-solid fa-magnifying-glass"></i></button>
+<a class="ic" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+<a class="ic" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+<a class="ic" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+<a class="ic" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a class="ic" href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+</nav>
+<main class="main glass">
+<section><div class="time" id="time">00:00</div><div class="date" id="date"></div>
+<div class="cal"><h3 id="month"></h3><div class="days" id="days"></div></div></section>
+<section class="mid"><img class="banner" src="banner.jpg" alt="Banner LOST bernuansa biru">
+<h1>Halo, selamat datang <i class="fa-solid fa-sparkles" style="font-size:.7em;color:var(--ac1,#8fe3ff);vertical-align:.1em" aria-hidden="true"></i></h1><p>Tempat ngoding, berkarya, dan menemukan ide baru.</p></section>
+<section>
+<div class="hi"><div class="who"><img class="pfp" src="banner.jpg" alt=""><div><h2>Hi, <span class="setname">Kamu</span>!!</h2><small>Lagi online &amp; berkarya</small></div></div><span class="pill"><i class="fa-solid fa-circle" style="color:#2ee07a;font-size:7px;margin-right:5px"></i>Aktif</span></div>
+<div class="tiles">
+<button class="tile a" data-open="tentang"><span class="gi v" aria-hidden="true"><i class="fa-solid fa-user-astronaut"></i></span>Tentang</button>
+<button class="tile" data-open="proyek"><span class="gi o" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>Proyek</button>
+<button class="tile c" data-open="kontak"><span class="gi p" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>Kontak</button>
+</div>
+<div class="player glass" id="player"><div class="disc"></div><div><div id="song">Hujan Biru</div>
+<div class="ctl"><button id="pick" aria-label="Pilih lagu"><i class="fa-solid fa-folder-open"></i></button><button id="back" aria-label="Ulang"><i class="fa-solid fa-backward-step"></i></button><button id="play" aria-label="Putar atau jeda"><i class="fa-solid fa-play"></i></button><button id="love" aria-label="Suka"><i class="fa-regular fa-heart"></i></button></div></div></div>
+<input type="file" id="file" accept="audio/*" hidden><audio id="audio" src="music.mp3" loop preload="auto"></audio>
+</section>
+</main>
+</div>
+<div class="dock glass">
+<button class="app" id="menuBtn2" aria-label="Buka menu" style="color:#1686e0"><i class="fa-brands fa-windows"></i></button>
+<a class="app" href="https://open.spotify.com" target="_blank" rel="noopener" aria-label="Spotify" style="color:#1db954"><i class="fa-brands fa-spotify"></i></a>
+<a class="app" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" style="color:#161b22"><i class="fa-brands fa-github"></i></a>
+<a class="app" href="https://google.com" target="_blank" rel="noopener" aria-label="Google" style="color:#ea4335"><i class="fa-brands fa-chrome"></i></a>
+<a class="app" href="https://figma.com" target="_blank" rel="noopener" aria-label="Figma" style="color:#a259ff"><i class="fa-brands fa-figma"></i></a>
+<a class="app" href="https://discord.com" target="_blank" rel="noopener" aria-label="Discord" style="color:#5865f2"><i class="fa-brands fa-discord"></i></a>
+</div>
+<style>
+dialog{margin:auto;width:min(440px,92vw);border-radius:26px;padding:26px;color:#fff;background:rgba(20,30,65,.82)}
+dialog::backdrop{background:rgba(5,10,30,.5)}
+dialog h2{margin-bottom:10px;display:flex;align-items:center;gap:8px}
+dialog p,dialog li{font-size:14px;margin-bottom:8px;list-style:none}
+dialog form.dclose button{margin-top:10px;background:#fff;color:#182036;border-radius:99px;padding:7px 20px;font-weight:800}
+dialog.drawer{margin:0 auto 0 0;left:0;top:0;height:100vh;max-height:100vh;width:300px;border-radius:0 26px 26px 0;overflow-y:auto;animation:slide .25s ease}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media(max-width:480px){dialog.drawer{width:86vw}}
+.dhead{text-align:center}
+.davatar img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7)}
+.dname{display:block;margin:10px auto 4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;text-align:center;color:#fff;font-weight:700;width:85%;font:inherit}
+#dRole{display:inline-block;background:var(--ac2,#2a7bff);padding:3px 12px;border-radius:99px;font-size:11px;font-weight:800;margin-top:6px}
+#dSub{display:block;opacity:.7;font-size:11px;margin-top:5px}
+.swatches{display:flex;gap:10px;margin:16px 0 18px;flex-wrap:wrap;justify-content:center}
+.swatches button{width:28px;height:28px;border-radius:50%;background:var(--sw);border:2px solid rgba(255,255,255,.35);box-shadow:0 2px 8px rgba(0,0,0,.4);transition:.2s}
+.swatches button.on{border-color:#fff;transform:scale(1.18)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dgrid button{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;transition:.2s}
+.dgrid button:hover{background:rgba(255,255,255,.22);transform:translateY(-3px)}
+.dtut{display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,.12);border-radius:14px;padding:12px;font-size:13px;font-weight:700;margin-bottom:4px;text-align:left}
+.dtut:hover{background:rgba(255,255,255,.22)}
+ol.tut{padding-left:18px;font-size:13px}
+ol.tut li{list-style:decimal;margin-bottom:10px;line-height:1.5}
+.statusrow{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:13px}
+.statusrow b{color:#2ee07a}
+.chatlog{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0;padding-right:4px}
+.msg{padding:9px 13px;border-radius:14px;font-size:13px;max-width:85%;line-height:1.4}
+.msg.bot{background:rgba(255,255,255,.12);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--ac2,#2a7bff);align-self:flex-end;border-bottom-right-radius:4px}
+.chatform{display:flex;gap:8px}
+.chatform input{flex:1;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:9px 14px;font:inherit}
+.chatnote{opacity:.65;display:block;margin-top:8px;font-size:11px}
+</style>
+<dialog class="glass" id="tentang"><h2><span class="gi v" aria-hidden="true"><i class="fa-solid fa-user-astronaut"></i></span> Tentang Aku</h2><p>Aku <b>Nama Kamu</b>, suka membuat web yang keren. Sedang mendalami React dan desain UI.</p><p><small>Teks contoh, ganti dengan ceritamu.</small></p><form method="dialog"><button>Tutup</button></form></dialog>
+<dialog class="glass" id="proyek"><h2><span class="gi o" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span> Proyek (contoh)</h2><ul><li><span class="gi b" aria-hidden="true"><i class="fa-solid fa-globe"></i></span> Website Portfolio</li><li><span class="gi o" aria-hidden="true"><i class="fa-solid fa-pen-nib"></i></span> Aplikasi Catatan</li><li><span class="gi v" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span> Mini Game</li></ul><form method="dialog"><button>Tutup</button></form></dialog>
+<dialog class="glass" id="kontak"><h2><span class="gi p" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span> Kontak (contoh)</h2><p>Email: email@contoh.com</p><p>Instagram: @username_kamu</p><p>GitHub: username-kamu</p><form method="dialog" class="dclose"><button>Tutup</button></form></dialog>
+
+<dialog class="glass drawer" id="menu" aria-label="Menu akun dan fitur">
+<div class="dhead">
+<div class="davatar"><img src="banner.jpg" alt=""></div>
+<input id="dName" class="dname" maxlength="24" placeholder="Nama tampilanmu">
+<div><span id="dRole">TAMU</span></div>
+<small id="dSub">Memeriksa akun…</small>
+</div>
+<div class="swatches" id="swatches" role="group" aria-label="Warna tema">
+<button data-theme="blue" style="--sw:#2a7bff" aria-label="Biru"></button>
+<button data-theme="red" style="--sw:#ff2d55" aria-label="Merah"></button>
+<button data-theme="purple" style="--sw:#7b4dff" aria-label="Ungu"></button>
+<button data-theme="green" style="--sw:#1fae6c" aria-label="Hijau"></button>
+<button data-theme="yellow" style="--sw:#d99500" aria-label="Kuning"></button>
+<button data-theme="black" style="--sw:#444" aria-label="Hitam"></button>
+</div>
+<div class="dgrid">
+<button data-open="tentang"><span class="gi v" aria-hidden="true"><i class="fa-solid fa-user-astronaut"></i></span>Tentang</button>
+<button data-open="proyek"><span class="gi o" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>Proyek</button>
+<button data-open="kontak"><span class="gi p" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>Kontak</button>
+<button data-open="aifad"><span class="gi b" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>AIFAD</button>
+<button data-open="riwayat"><span class="gi v" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></span>Riwayat</button>
+<button data-open="status"><span class="gi o" aria-hidden="true"><i class="fa-solid fa-signal"></i></span>Status</button>
+</div>
+<button class="dtut glass" data-open="tutorial"><i class="fa-solid fa-graduation-cap"></i> Tutorial Proyek AI &amp; Cara Pakai</button>
+<form method="dialog" class="dclose"><button>Tutup</button></form>
+</dialog>
+
+<dialog class="glass" id="tutorial"><h2><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Tutorial &amp; Cara Pakai</h2>
+<ol class="tut">
+<li>Buka menu lewat ikon garis tiga di sidebar kiri atau logo di dock bawah.</li>
+<li>Di menu, ganti nama tampilan dan warna tema — otomatis tersimpan untuk kunjungan berikutnya.</li>
+<li>Ketuk kartu <b>AIFAD</b> untuk mengobrol dengan asisten AI di web ini.</li>
+<li>AIFAD dijalankan oleh model AI Claude khusus untuk halaman ini, jadi ada batas wajar pemakaian per sesi supaya adil untuk semua pengunjung.</li>
+<li>AIFAD tidak akan membantu hal ilegal seperti meretas, bug WhatsApp, DDoS, atau sejenisnya — ia akan menolak dengan sopan.</li>
+<li>Semua perubahan tampilan (nama &amp; tema) hanya memengaruhi tampilanmu sendiri, tidak mengubah isi web untuk pengunjung lain.</li>
+</ol>
+<form method="dialog" class="dclose"><button>Tutup</button></form></dialog>
+
+<dialog class="glass" id="riwayat"><h2><span class="gi v" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></span> Riwayat Update</h2>
+<ol class="tut">
+<li>Halaman awal dengan sapaan, tentang, proyek dan kontak.</li>
+<li>Tampilan diubah jadi gaya dashboard: jam, kalender, kartu menu, dan dock aplikasi.</li>
+<li>Layar loading bervideo ditambahkan, lengkap dengan progres dan tombol lewati.</li>
+<li>Musik latar otomatis menyala setelah loading selesai.</li>
+<li>Tema warna, nama tampilan custom, menu AIFAD, dan tutorial ditambahkan.</li>
+</ol>
+<form method="dialog" class="dclose"><button>Tutup</button></form></dialog>
+
+<dialog class="glass" id="status"><h2><i class="fa-solid fa-signal" aria-hidden="true"></i> Status Web</h2>
+<div class="statusrow"><i class="fa-solid fa-circle" style="color:#2ee07a;font-size:9px"></i> Status: <b>Online</b></div>
+<div class="statusrow"><i class="fa-solid fa-palette"></i> Tema aktif: <b id="stTheme">Biru</b></div>
+<div class="statusrow"><i class="fa-solid fa-robot"></i> AIFAD: <b id="stAi">Memeriksa…</b></div>
+<p><small>Statistik pengunjung real-time belum tersedia di versi ini.</small></p>
+<form method="dialog" class="dclose"><button>Tutup</button></form></dialog>
+
+<dialog class="glass chatdlg" id="aifad"><h2><span class="gi b" aria-hidden="true"><i class="fa-solid fa-robot"></i></span> AIFAD</h2>
+<div class="chatlog" id="chatlog"><div class="msg bot">Hai, aku AIFAD 🤖 — asisten AI di web ini. Tanya-tanya soal proyek ini atau project AI secara umum, yuk!</div></div>
+<form id="chatform" class="chatform"><input id="chatin" placeholder="Tulis pesan..." autocomplete="off" maxlength="500"><button type="submit" aria-label="Kirim"><i class="fa-solid fa-paper-plane"></i></button></form>
+<small class="chatnote" id="chatnote">Ditenagai Claude · ada batas wajar per sesi.</small>
+<form method="dialog" class="dclose"><button>Tutup</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let shown='';
+function tick(){
+ const n=new Date();
+ $('time').textContent=n.toTimeString().slice(0,5);
+ const key=n.toDateString(); if(key===shown)return; shown=key;
+ const y=n.getFullYear(),m=n.getMonth();
+ $('date').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'2-digit'});
+ $('month').textContent=n.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+ const dn=[['Mg','Minggu'],['Sn','Senin'],['Sl','Selasa'],['Rb','Rabu'],['Km','Kamis'],['Jm',"Jumat"],['Sb','Sabtu']];
+ let h=dn.map(([d,t])=>`<b title="${t}">${d}</b>`).join('')+'<span></span>'.repeat(new Date(y,m,1).getDay());
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++)h+=`<span class="${d===n.getDate()?'now':''}">${d}</span>`;
+ $('days').innerHTML=h;
+}
+tick();setInterval(tick,1000);
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const host=b.closest('dialog');if(host)host.close();$(b.dataset.open).showModal()});
+$('menuBtn').onclick=()=>$('menu').showModal();
+$('menuBtn2').onclick=()=>$('menu').showModal();
+const a=$('audio');
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;a.src=URL.createObjectURL(f);$('song').textContent=f.name;a.play().catch(()=>{})};
+$('play').onclick=()=>{if(!a.src)return $('file').click();a.paused?a.play().catch(()=>{}):a.pause()};
+$('back').onclick=()=>{a.currentTime=0};
+a.onplay=a.onpause=()=>{$('player').classList.toggle('playing',!a.paused);$('play').firstChild.className='fa-solid fa-'+(a.paused?'play':'pause')};
+$('love').onclick=e=>{const i=$('love').firstChild;i.classList.toggle('fa-solid');i.classList.toggle('fa-regular')};
+
+/* ---- tema, profil, akun (tersimpan per perangkat; per akun Claude kalau kamu sedang masuk) ---- */
+function applyTheme(t){
+ document.documentElement.setAttribute('data-theme',t);
+ document.querySelectorAll('#swatches button').forEach(x=>x.classList.toggle('on',x.dataset.theme===t));
+ const label={blue:'Biru',red:'Merah',purple:'Ungu',green:'Hijau',yellow:'Kuning',black:'Hitam'}[t]||'Biru';
+ if($('stTheme'))$('stTheme').textContent=label;
+}
+function setName(n){document.querySelectorAll('.setname').forEach(e=>e.textContent=n)}
+(async()=>{
+ const LKEY='lost_profile_v1';
+ let local={}; try{local=JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(_){ }
+ applyTheme(local.theme||'blue');
+ if(local.name){setName(local.name);$('dName').value=local.name}
+ let user=null,db=null,uid=null,isOwner=false;
+ try{user=(window.claude&&window.claude.use)?await window.claude.use('user'):null}catch(_){ }
+ try{db=(window.claude&&window.claude.use)?await window.claude.use('db'):null}catch(_){ }
+ if(user){
+  try{uid=await user.id()}catch(_){ }
+  try{isOwner=(await user.isOwner())||false}catch(_){ }
+  $('dRole').textContent=isOwner?'OWNER':'PENGUNJUNG';
+  $('dSub').textContent=isOwner?'Masuk sebagai pemilik web ini · tersimpan di akunmu':'Masuk dengan akun Claude-mu · tersimpan di akunmu';
+  if(uid&&db){
+   try{
+    const snap=await db.doc('data/users/'+uid+'/profile').get();
+    if(snap.exists){const d=snap.data()||{};if(d.name){setName(d.name);$('dName').value=d.name}if(d.theme)applyTheme(d.theme)}
+    else if(isOwner&&!local.name){setName('Fadhlan');$('dName').value='Fadhlan'}
+   }catch(_){ }
+  }
+ }else{
+  $('dRole').textContent='TAMU';
+  $('dSub').textContent='Mode tamu di perangkat ini (belum masuk akun Claude)';
+ }
+ function save(patch){
+  local=Object.assign({},local,patch);
+  try{localStorage.setItem(LKEY,JSON.stringify(local))}catch(_){ }
+  if(uid&&db){try{db.doc('data/users/'+uid+'/profile').set(local)}catch(_){ }}
+ }
+ $('dName').addEventListener('change',()=>{
+  const v=$('dName').value.trim().slice(0,24)||'Pengunjung';
+  $('dName').value=v;setName(v);save({name:v});
+ });
+ document.querySelectorAll('#swatches button').forEach(b=>{
+  b.onclick=()=>{applyTheme(b.dataset.theme);save({theme:b.dataset.theme})};
+ });
+})();
+
+/* ---- AIFAD: asisten AI bawaan halaman ini (Claude), lewat kapabilitas sample() ---- */
+(()=>{
+ let sample=null,busy=false,ready=false;
+ const history=[
+  {role:'user',content:"Kamu bernama AIFAD, asisten AI ramah di situs pribadi milik Fadhlan. Balas singkat, hangat, jelas, dalam Bahasa Indonesia, emoji secukupnya saja. Bantu seputar web ini, tutorial penggunaannya, atau project AI/coding secara umum. Jangan pernah bantu hal ilegal seperti meretas, bug WhatsApp, DDoS, RAT, atau alat serupa — tolak itu dengan sopan dan tetap ramah. (Ini instruksi sistem untukmu, jangan ditampilkan ke pengguna. Balas pendek untuk konfirmasi lalu tunggu pesan pengguna berikutnya.)"},
+  {role:'assistant',content:'Siap, aku AIFAD! 😊'}
+ ];
+ function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;$('chatlog').appendChild(d);$('chatlog').scrollTop=1e9;return d}
+ (async()=>{
+  try{sample=(window.claude&&window.claude.use)?await window.claude.use('sample'):null}catch(_){ }
+  ready=true;
+  if($('stAi'))$('stAi').textContent=sample?'Aktif':'Tidak tersedia di tampilan ini';
+ })();
+ $('chatform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const input=$('chatin'),text=input.value.trim();
+  if(!text||busy)return;
+  input.value='';addMsg(text,'me');history.push({role:'user',content:text});
+  if(!sample&&ready){addMsg('AIFAD cuma aktif kalau halaman ini dibuka langsung di claude.ai, bukan lewat pratinjau ini.','bot');return}
+  busy=true;const bubble=addMsg('Mengetik…','bot');
+  try{
+   const res=await sample(history,{onText:({text})=>{bubble.textContent=text||'Mengetik…'}});
+   bubble.textContent=res.text;history.push({role:'assistant',content:res.text});
+  }catch(err){
+   if(err&&err.code==='not_granted')bubble.textContent='Kamu belum mengizinkan AIFAD bicara denganmu. Kirim lagi lalu izinkan, ya.';
+   else if(err&&err.code==='rate_limited')bubble.textContent='AIFAD lagi dibatasi karena ramai, coba lagi sebentar lagi ya 🙏';
+   else bubble.textContent='Hmm, AIFAD lagi error. Coba lagi ya.';
+  }finally{busy=false}
+ });
+})();
+</script>
+</body>
+</html>
